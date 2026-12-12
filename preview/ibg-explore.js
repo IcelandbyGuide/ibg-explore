@@ -285,7 +285,7 @@
   // The places a multi-day journey visits: the places in its self-drive route(s) when those are mapped, else every place in its regions
   function journeyPlaces(ctx, m, icons) {
     var g = m.guides || [];
-    var byGuide = g.length ? icons.filter(function (p) { return (p.guides || []).some(function (n) { return g.indexOf(n) > -1; }); }) : [];
+    var byGuide = g.length && ctx.data.tours.routesMapped ? icons.filter(function (p) { return (p.guides || []).some(function (n) { return g.indexOf(n) > -1; }); }) : [];
     return byGuide.length ? byGuide : icons.filter(function (p) { return m.regions.indexOf(p.region) > -1; });
   }
   function thumbsRow(ctx, list, blurred, onClick) {
@@ -466,7 +466,7 @@
     }
     function showTour(tr) {
       var ps = tourPlaces(tr), site = ctx.data.site || '', body = [];
-      var byRegion = ctx.offer === 'multi-day' && !(tr.guides || []).length;
+      var byRegion = ctx.offer === 'multi-day' && !((tr.guides || []).length && TT.routesMapped);
       var pl = fmt(byRegion ? t.regionPlaces : t.tourPlaces, { n: ps.length });
       body.push(h('p', { class: 'ibgx-panel-region' }, [icon('pin'), tr.isCustom ? t.tourCustomLead : pl]));
       body.push(h('h3', { class: 'ibgx-panel-name', text: tr.title }));
